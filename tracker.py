@@ -1,5 +1,10 @@
+import json
 def main():
-  expenses = []  #Holds all expenses
+  try:
+    with open("expenses.json" , "r") as file:
+      expenses = json.load (file)
+  except FileNotFoundError:
+    expenses = []  #Holds all expenses
 
   while True:
     print("\n--Expense Tracker--")
