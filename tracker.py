@@ -11,7 +11,8 @@ def main():
     print("1. Add expense")
     print("2. View expenses")
     print("3. View Total")
-    print("4. Exit")
+    print("4. Category tools")
+    print("5. Exit")
 
     choice = input("Choose an option: ")
     if choice == "1":
@@ -33,10 +34,26 @@ def main():
         total = total + float(expense["amount"])
       print ("Total:" , total)
 
-      
-      
-    elif choice == "4":
+    elif choice =="4":
+      category_totals = {}
+      for expense in expenses:
+        category = expense ["category"]
+        amount = float(expense["amount"])
+
+        if category in category_totals:
+          category_totals[category] = category_totals[category] + amount
+        else:
+            category_totals[category] = amount
+
+      for key, value in category_totals.items():
+        print(key, ":", value)
+
+
+    elif choice =="5":     
       print("Goodbye!")
       break
+
+    
+
 
 main()
